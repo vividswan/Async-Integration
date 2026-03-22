@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - AsyncIntegrationTest</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>AsyncIntegrationTest</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/com.example.asyncdemo.async.html">com.example.asyncdemo.async</a> &gt; AsyncIntegrationTest</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">2</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">1.957s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="tabs">
+<ul class="tabLinks">
+<li>
+<a href="#tab0">Tests</a>
+</li>
+<li>
+<a href="#tab1">Standard output</a>
+</li>
+<li>
+<a href="#tab2">Standard error</a>
+</li>
+</ul>
+<div id="tab0" class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Method name</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">비동기 방식: 주문은 즉시 반환되고 포인트는 비동기로 지급된다</td>
+<td class="success">asyncOrderReturnsImmediately()</td>
+<td class="success">0.566s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">비동기 방식: 포인트 서비스 장애 시 주문은 유지된다 (부분 실패)</td>
+<td class="success">asyncPartialFailure()</td>
+<td class="success">1.391s</td>
+<td class="success">passed</td>
+</tr>
+</table>
+</div>
+<div id="tab1" class="tab">
+<h2>Standard output</h2>
+<span class="code">
+<pre>14:40:49.523 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.asyncdemo.async.AsyncIntegrationTest]: AsyncIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:40:49.559 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.asyncdemo.AsyncIntegrationDemoApplication for test class com.example.asyncdemo.async.AsyncIntegrationTest
+[DockerCompose] Starting containers in: /Users/user/Desktop/5장/async-integration-demo
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.4)
+
+2026-03-19T14:40:56.142+09:00  INFO 60123 --- [    Test worker] c.e.a.async.AsyncIntegrationTest         : Starting AsyncIntegrationTest using Java 21.0.2 with PID 60123 (started by user in /Users/user/Desktop/5장/async-integration-demo)
+2026-03-19T14:40:56.142+09:00 DEBUG 60123 --- [    Test worker] c.e.a.async.AsyncIntegrationTest         : Running with Spring Boot v3.4.4, Spring v6.2.5
+2026-03-19T14:40:56.143+09:00  INFO 60123 --- [    Test worker] c.e.a.async.AsyncIntegrationTest         : The following 2 profiles are active: &quot;test&quot;, &quot;async&quot;
+2026-03-19T14:40:56.474+09:00  INFO 60123 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-19T14:40:56.540+09:00  INFO 60123 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 54 ms. Found 3 JPA repository interfaces.
+2026-03-19T14:40:57.051+09:00  INFO 60123 --- [    Test worker] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-03-19T14:40:57.069+09:00  INFO 60123 --- [    Test worker] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-19T14:40:57.069+09:00  INFO 60123 --- [    Test worker] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.39]
+2026-03-19T14:40:57.113+09:00  INFO 60123 --- [    Test worker] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-03-19T14:40:57.113+09:00  INFO 60123 --- [    Test worker] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 964 ms
+2026-03-19T14:40:57.276+09:00  INFO 60123 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-19T14:40:57.404+09:00  INFO 60123 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@34eaf9c1
+2026-03-19T14:40:57.405+09:00  INFO 60123 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-19T14:40:57.438+09:00  INFO 60123 --- [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:3307/async_demo?useSSL=false&amp;allowPublicKeyRetrieval=true (MySQL 8.0)
+2026-03-19T14:40:57.473+09:00  INFO 60123 --- [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `async_demo`.`flyway_schema_history` does not exist yet
+2026-03-19T14:40:57.477+09:00  INFO 60123 --- [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.016s)
+2026-03-19T14:40:57.495+09:00  INFO 60123 --- [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `async_demo`.`flyway_schema_history` ...
+2026-03-19T14:40:57.557+09:00  INFO 60123 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `async_demo`: &lt;&lt; Empty Schema &gt;&gt;
+2026-03-19T14:40:57.562+09:00  INFO 60123 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `async_demo` to version &quot;1 - create orders&quot;
+2026-03-19T14:40:57.608+09:00  INFO 60123 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `async_demo` to version &quot;2 - create point rewards&quot;
+2026-03-19T14:40:57.639+09:00  INFO 60123 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `async_demo` to version &quot;3 - create outbox&quot;
+2026-03-19T14:40:57.663+09:00  INFO 60123 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema `async_demo`, now at version v3 (execution time 00:00.044s)
+2026-03-19T14:40:57.700+09:00  INFO 60123 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-03-19T14:40:57.720+09:00  INFO 60123 --- [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.11.Final
+2026-03-19T14:40:57.732+09:00  INFO 60123 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-03-19T14:40:57.832+09:00  INFO 60123 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-19T14:40:57.864+09:00  INFO 60123 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.0.45
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-19T14:40:58.240+09:00  INFO 60123 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-19T14:40:58.253+09:00  INFO 60123 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-19T14:40:58.653+09:00  INFO 60123 --- [    Test worker] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 61158 (http) with context path '/'
+2026-03-19T14:40:58.656+09:00  INFO 60123 --- [    Test worker] c.e.a.async.AsyncIntegrationTest         : Started AsyncIntegrationTest in 2.635 seconds (process running for 9.497)
+2026-03-19T14:40:58.926+09:00  INFO 60123 --- [    Test worker] c.e.a.order.service.OrderService         : [Order] 주문 생성 완료: orderId=1, strategy=AsyncPointRewardStrategy
+2026-03-19T14:40:58.927+09:00  INFO 60123 --- [    Test worker] c.e.a.i.async.AsyncPointRewardStrategy   : [Async] 별도 스레드로 포인트 지급 요청: orderId=1
+2026-03-19T14:40:58.929+09:00 ERROR 60123 --- [ point-reward-1] c.e.a.point.service.PointService         : [Point] 인위적 장애 발생! orderId=1
+2026-03-19T14:40:58.930+09:00 ERROR 60123 --- [ point-reward-1] c.e.a.i.async.AsyncPointRewardStrategy   : [Async] 포인트 지급 실패 (별도 스레드): orderId=1, error=포인트 서비스 장애 시뮬레이션
+2026-03-19T14:41:00.059+09:00  INFO 60123 --- [    Test worker] c.e.a.order.service.OrderService         : [Order] 주문 생성 완료: orderId=2, strategy=AsyncPointRewardStrategy
+2026-03-19T14:41:00.059+09:00  INFO 60123 --- [    Test worker] c.e.a.i.async.AsyncPointRewardStrategy   : [Async] 별도 스레드로 포인트 지급 요청: orderId=2
+2026-03-19T14:41:00.060+09:00  INFO 60123 --- [ point-reward-2] c.e.a.point.service.PointService         : [Point] 인위적 지연 500ms 적용 중...
+2026-03-19T14:41:00.578+09:00  INFO 60123 --- [ point-reward-2] c.e.a.point.service.PointService         : [Point] 포인트 지급 완료: orderId=2, amount=10000
+┌──────────────────────────────────────────────────────┐
+│  [증명] 비동기 방식: 포인트 지연과 주문 응답 분리     │
+│  설정 지연         : 500ms                            │
+│  주문 응답 시간    : 5ms (← 500ms 미만이어야 함)    │
+│  포인트 지급 완료  : 549ms 후 (비동기로 처리됨)     │
+│  결론: 주문은 즉시, 포인트는 나중에                   │
+└──────────────────────────────────────────────────────┘
+</pre>
+</span>
+</div>
+<div id="tab2" class="tab">
+<h2>Standard error</h2>
+<span class="code">
+<pre>Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/user/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.15.11/a38b16385e867f59a641330f0362ebe742788ed8/byte-buddy-agent-1.15.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+</pre>
+</span>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="http://www.gradle.org">Gradle 8.11.1</a> at 2026. 3. 19. 오후 2:41:12</p>
+</div>
+</div>
+</body>
+</html>

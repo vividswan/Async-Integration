@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.asyncdemo.outbox.OutboxIntegrationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-03-19T05:41:07" hostname="AL03217190" time="2.216">
+  <properties/>
+  <testcase name="아웃박스 패턴: 주문과 아웃박스 엔트리가 동일 트랜잭션에 저장된다" classname="com.example.asyncdemo.outbox.OutboxIntegrationTest" time="0.021"/>
+  <testcase name="아웃박스 패턴: failCount가 maxFailCount 이상이면 SKIPPED 처리된다" classname="com.example.asyncdemo.outbox.OutboxIntegrationTest" time="1.1"/>
+  <testcase name="아웃박스 패턴: Relay가 메시지를 발행하고 Consumer가 포인트를 지급한다" classname="com.example.asyncdemo.outbox.OutboxIntegrationTest" time="1.095"/>
+  <system-out><![CDATA[2026-03-19T14:41:06.865+09:00  INFO 60123 --- [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.asyncdemo.outbox.OutboxIntegrationTest]: OutboxIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-19T14:41:06.871+09:00  INFO 60123 --- [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.asyncdemo.AsyncIntegrationDemoApplication for test class com.example.asyncdemo.outbox.OutboxIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.4)
+
+2026-03-19T14:41:06.887+09:00  INFO 60123 --- [    Test worker] c.e.a.outbox.OutboxIntegrationTest       : Starting OutboxIntegrationTest using Java 21.0.2 with PID 60123 (started by user in /Users/user/Desktop/5장/async-integration-demo)
+2026-03-19T14:41:06.887+09:00 DEBUG 60123 --- [    Test worker] c.e.a.outbox.OutboxIntegrationTest       : Running with Spring Boot v3.4.4, Spring v6.2.5
+2026-03-19T14:41:06.887+09:00  INFO 60123 --- [    Test worker] c.e.a.outbox.OutboxIntegrationTest       : The following 2 profiles are active: "test", "outbox"
+2026-03-19T14:41:06.931+09:00  INFO 60123 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-19T14:41:06.936+09:00  INFO 60123 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 3 ms. Found 3 JPA repository interfaces.
+2026-03-19T14:41:06.961+09:00  INFO 60123 --- [    Test worker] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-03-19T14:41:06.961+09:00  INFO 60123 --- [    Test worker] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-19T14:41:06.961+09:00  INFO 60123 --- [    Test worker] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.39]
+2026-03-19T14:41:06.971+09:00  INFO 60123 --- [    Test worker] o.a.c.c.C.[Tomcat-2].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-03-19T14:41:06.971+09:00  INFO 60123 --- [    Test worker] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 83 ms
+2026-03-19T14:41:06.986+09:00  INFO 60123 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-03-19T14:41:06.992+09:00  INFO 60123 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2982f1eb
+2026-03-19T14:41:06.992+09:00  INFO 60123 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-03-19T14:41:06.995+09:00  INFO 60123 --- [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:3307/async_demo?useSSL=false&allowPublicKeyRetrieval=true (MySQL 8.0)
+2026-03-19T14:41:07.012+09:00  INFO 60123 --- [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.007s)
+2026-03-19T14:41:07.019+09:00  INFO 60123 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `async_demo`: 3
+2026-03-19T14:41:07.020+09:00  INFO 60123 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Schema `async_demo` is up to date. No migration necessary.
+2026-03-19T14:41:07.028+09:00  INFO 60123 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-03-19T14:41:07.029+09:00  INFO 60123 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-03-19T14:41:07.033+09:00  INFO 60123 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-19T14:41:07.034+09:00  INFO 60123 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-3)']
+	Database driver: undefined/unknown
+	Database version: 8.0.45
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-19T14:41:07.056+09:00  INFO 60123 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-19T14:41:07.059+09:00  INFO 60123 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-19T14:41:07.113+09:00  INFO 60123 --- [    Test worker] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 61182 (http) with context path '/'
+2026-03-19T14:41:07.114+09:00  INFO 60123 --- [    Test worker] o.a.k.clients.consumer.ConsumerConfig    : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:9093]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-point-reward-group-2
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = point-reward-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2026-03-19T14:41:07.114+09:00  INFO 60123 --- [    Test worker] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-03-19T14:41:07.115+09:00  INFO 60123 --- [    Test worker] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.8.1
+2026-03-19T14:41:07.116+09:00  INFO 60123 --- [    Test worker] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 70d6ff42debf7e17
+2026-03-19T14:41:07.116+09:00  INFO 60123 --- [    Test worker] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1773898867115
+2026-03-19T14:41:07.116+09:00  INFO 60123 --- [    Test worker] o.a.k.c.c.internals.LegacyKafkaConsumer  : [Consumer clientId=consumer-point-reward-group-2, groupId=point-reward-group] Subscribed to topic(s): point-reward-topic
+2026-03-19T14:41:07.118+09:00  INFO 60123 --- [    Test worker] c.e.a.outbox.OutboxIntegrationTest       : Started OutboxIntegrationTest in 0.245 seconds (process running for 17.959)
+2026-03-19T14:41:07.120+09:00  INFO 60123 --- [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-point-reward-group-2, groupId=point-reward-group] Cluster ID: uq6ibz-QR4KRYT-s7udFJA
+2026-03-19T14:41:07.122+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-point-reward-group-2, groupId=point-reward-group] Discovered group coordinator localhost:9093 (id: 2147483646 rack: null)
+2026-03-19T14:41:07.122+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-point-reward-group-2, groupId=point-reward-group] (Re-)joining group
+2026-03-19T14:41:07.125+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-point-reward-group-2, groupId=point-reward-group] Request joining group due to: need to re-join with the given member-id: consumer-point-reward-group-2-c6b03cb3-0f04-4cc3-bcb9-5fcf32a4b375
+2026-03-19T14:41:07.126+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-point-reward-group-2, groupId=point-reward-group] (Re-)joining group
+2026-03-19T14:41:07.129+09:00  INFO 60123 --- [    Test worker] c.e.a.order.service.OrderService         : [Order] 주문 생성 완료: orderId=5, strategy=OutboxPointRewardStrategy
+2026-03-19T14:41:07.133+09:00  INFO 60123 --- [    Test worker] c.e.a.i.o.OutboxPointRewardStrategy      : [Outbox] 아웃박스 테이블에 메시지 저장 (같은 트랜잭션): orderId=5
+2026-03-19T14:41:07.563+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-point-reward-group-1, groupId=point-reward-group] Request joining group due to: group is already rebalancing
+2026-03-19T14:41:07.564+09:00  INFO 60123 --- [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-point-reward-group-1, groupId=point-reward-group] Revoke previously assigned partitions point-reward-topic-0
+2026-03-19T14:41:07.564+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : point-reward-group: partitions revoked: [point-reward-topic-0]
+2026-03-19T14:41:07.564+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-point-reward-group-1, groupId=point-reward-group] (Re-)joining group
+2026-03-19T14:41:07.567+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-point-reward-group-2, groupId=point-reward-group] Successfully joined group with generation Generation{generationId=2, memberId='consumer-point-reward-group-2-c6b03cb3-0f04-4cc3-bcb9-5fcf32a4b375', protocol='range'}
+2026-03-19T14:41:07.568+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-point-reward-group-1, groupId=point-reward-group] Successfully joined group with generation Generation{generationId=2, memberId='consumer-point-reward-group-1-4744b96f-f901-42d7-8810-e5922f852683', protocol='range'}
+2026-03-19T14:41:07.568+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-point-reward-group-1, groupId=point-reward-group] Finished assignment for group at generation 2: {consumer-point-reward-group-2-c6b03cb3-0f04-4cc3-bcb9-5fcf32a4b375=Assignment(partitions=[]), consumer-point-reward-group-1-4744b96f-f901-42d7-8810-e5922f852683=Assignment(partitions=[point-reward-topic-0])}
+2026-03-19T14:41:07.571+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-point-reward-group-2, groupId=point-reward-group] Successfully synced group in generation Generation{generationId=2, memberId='consumer-point-reward-group-2-c6b03cb3-0f04-4cc3-bcb9-5fcf32a4b375', protocol='range'}
+2026-03-19T14:41:07.571+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-point-reward-group-2, groupId=point-reward-group] Notifying assignor about the new Assignment(partitions=[])
+2026-03-19T14:41:07.571+09:00  INFO 60123 --- [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-point-reward-group-2, groupId=point-reward-group] Adding newly assigned partitions: 
+2026-03-19T14:41:07.571+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : point-reward-group: partitions assigned: []
+2026-03-19T14:41:07.571+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-point-reward-group-1, groupId=point-reward-group] Successfully synced group in generation Generation{generationId=2, memberId='consumer-point-reward-group-1-4744b96f-f901-42d7-8810-e5922f852683', protocol='range'}
+2026-03-19T14:41:07.571+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-point-reward-group-1, groupId=point-reward-group] Notifying assignor about the new Assignment(partitions=[point-reward-topic-0])
+2026-03-19T14:41:07.572+09:00  INFO 60123 --- [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-point-reward-group-1, groupId=point-reward-group] Adding newly assigned partitions: point-reward-topic-0
+2026-03-19T14:41:07.573+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition point-reward-topic-0 to the committed offset FetchPosition{offset=3, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9093 (id: 1 rack: null)], epoch=0}}
+2026-03-19T14:41:07.573+09:00  INFO 60123 --- [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : point-reward-group: partitions assigned: [point-reward-topic-0]
+2026-03-19T14:41:08.128+09:00  INFO 60123 --- [   scheduling-1] c.e.a.integration.outbox.OutboxRelay     : [OutboxRelay] 미전송 메시지 1건 조회
+2026-03-19T14:41:08.129+09:00  WARN 60123 --- [   scheduling-1] c.e.a.integration.outbox.OutboxRelay     : [OutboxRelay] 최대 실패 횟수 초과, SKIPPED 처리: id=2
+2026-03-19T14:41:08.253+09:00  INFO 60123 --- [    Test worker] c.e.a.order.service.OrderService         : [Order] 주문 생성 완료: orderId=6, strategy=OutboxPointRewardStrategy
+2026-03-19T14:41:08.255+09:00  INFO 60123 --- [    Test worker] c.e.a.i.o.OutboxPointRewardStrategy      : [Outbox] 아웃박스 테이블에 메시지 저장 (같은 트랜잭션): orderId=6
+2026-03-19T14:41:09.126+09:00  INFO 60123 --- [   scheduling-1] c.e.a.integration.outbox.OutboxRelay     : [OutboxRelay] 미전송 메시지 1건 조회
+2026-03-19T14:41:09.129+09:00  INFO 60123 --- [   scheduling-1] o.a.k.clients.producer.ProducerConfig    : ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [localhost:9093]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = producer-2
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.springframework.kafka.support.serializer.JsonSerializer
+
+2026-03-19T14:41:09.129+09:00  INFO 60123 --- [   scheduling-1] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-03-19T14:41:09.130+09:00  INFO 60123 --- [   scheduling-1] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=producer-2] Instantiated an idempotent producer.
+2026-03-19T14:41:09.134+09:00  INFO 60123 --- [   scheduling-1] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.8.1
+2026-03-19T14:41:09.134+09:00  INFO 60123 --- [   scheduling-1] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 70d6ff42debf7e17
+2026-03-19T14:41:09.134+09:00  INFO 60123 --- [   scheduling-1] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1773898869134
+2026-03-19T14:41:09.140+09:00  INFO 60123 --- [ad | producer-2] org.apache.kafka.clients.Metadata        : [Producer clientId=producer-2] Cluster ID: uq6ibz-QR4KRYT-s7udFJA
+2026-03-19T14:41:09.140+09:00  INFO 60123 --- [ad | producer-2] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=producer-2] ProducerId set to 1 with epoch 0
+2026-03-19T14:41:09.150+09:00  INFO 60123 --- [   scheduling-1] c.e.a.integration.outbox.OutboxRelay     : [OutboxRelay] 메시지 전송 완료: id=3, orderId=6
+2026-03-19T14:41:09.153+09:00  INFO 60123 --- [ntainer#0-0-C-1] c.e.a.i.kafka.PointRewardConsumer        : [Consumer] 메시지 수신: orderId=6
+2026-03-19T14:41:09.159+09:00  INFO 60123 --- [ntainer#0-0-C-1] c.e.a.point.service.PointService         : [Point] 포인트 지급 완료: orderId=6, amount=25000
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

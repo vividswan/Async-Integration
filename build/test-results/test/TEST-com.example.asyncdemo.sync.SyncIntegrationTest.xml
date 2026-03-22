@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.asyncdemo.sync.SyncIntegrationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-03-19T05:41:09" hostname="AL03217190" time="0.549">
+  <properties/>
+  <testcase name="동기 방식: 포인트 서비스 지연이 주문 응답 시간에 직접 영향을 준다" classname="com.example.asyncdemo.sync.SyncIntegrationTest" time="0.521"/>
+  <testcase name="동기 방식: 포인트 서비스 장애 시 주문도 함께 롤백된다 (강한 일관성)" classname="com.example.asyncdemo.sync.SyncIntegrationTest" time="0.019"/>
+  <testcase name="동기 방식: 주문 생성 시 포인트가 즉시 지급된다" classname="com.example.asyncdemo.sync.SyncIntegrationTest" time="0.008"/>
+  <system-out><![CDATA[2026-03-19T14:41:09.338+09:00  INFO 60123 --- [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.asyncdemo.sync.SyncIntegrationTest]: SyncIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-19T14:41:09.345+09:00  INFO 60123 --- [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.asyncdemo.AsyncIntegrationDemoApplication for test class com.example.asyncdemo.sync.SyncIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.4)
+
+2026-03-19T14:41:09.356+09:00  INFO 60123 --- [    Test worker] c.e.asyncdemo.sync.SyncIntegrationTest   : Starting SyncIntegrationTest using Java 21.0.2 with PID 60123 (started by user in /Users/user/Desktop/5장/async-integration-demo)
+2026-03-19T14:41:09.356+09:00 DEBUG 60123 --- [    Test worker] c.e.asyncdemo.sync.SyncIntegrationTest   : Running with Spring Boot v3.4.4, Spring v6.2.5
+2026-03-19T14:41:09.356+09:00  INFO 60123 --- [    Test worker] c.e.asyncdemo.sync.SyncIntegrationTest   : The following 2 profiles are active: "test", "sync"
+2026-03-19T14:41:09.390+09:00  INFO 60123 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-19T14:41:09.395+09:00  INFO 60123 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 4 ms. Found 3 JPA repository interfaces.
+2026-03-19T14:41:09.411+09:00  INFO 60123 --- [    Test worker] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-03-19T14:41:09.411+09:00  INFO 60123 --- [    Test worker] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-19T14:41:09.411+09:00  INFO 60123 --- [    Test worker] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.39]
+2026-03-19T14:41:09.417+09:00  INFO 60123 --- [    Test worker] o.a.c.c.C.[Tomcat-3].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-03-19T14:41:09.417+09:00  INFO 60123 --- [    Test worker] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 60 ms
+2026-03-19T14:41:09.428+09:00  INFO 60123 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-03-19T14:41:09.434+09:00  INFO 60123 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1a7186ef
+2026-03-19T14:41:09.434+09:00  INFO 60123 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-03-19T14:41:09.436+09:00  INFO 60123 --- [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:3307/async_demo?useSSL=false&allowPublicKeyRetrieval=true (MySQL 8.0)
+2026-03-19T14:41:09.445+09:00  INFO 60123 --- [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.003s)
+2026-03-19T14:41:09.450+09:00  INFO 60123 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `async_demo`: 3
+2026-03-19T14:41:09.451+09:00  INFO 60123 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Schema `async_demo` is up to date. No migration necessary.
+2026-03-19T14:41:09.462+09:00  INFO 60123 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-03-19T14:41:09.463+09:00  INFO 60123 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-03-19T14:41:09.467+09:00  INFO 60123 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-19T14:41:09.468+09:00  INFO 60123 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-4)']
+	Database driver: undefined/unknown
+	Database version: 8.0.45
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-19T14:41:09.506+09:00  INFO 60123 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-19T14:41:09.509+09:00  INFO 60123 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-19T14:41:09.554+09:00  INFO 60123 --- [    Test worker] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 61198 (http) with context path '/'
+2026-03-19T14:41:09.555+09:00  INFO 60123 --- [    Test worker] c.e.asyncdemo.sync.SyncIntegrationTest   : Started SyncIntegrationTest in 0.208 seconds (process running for 20.395)
+2026-03-19T14:41:09.564+09:00  INFO 60123 --- [    Test worker] c.e.a.order.service.OrderService         : [Order] 주문 생성 완료: orderId=7, strategy=SyncPointRewardStrategy
+2026-03-19T14:41:09.564+09:00  INFO 60123 --- [    Test worker] c.e.a.i.sync.SyncPointRewardStrategy     : [Sync] 동기 방식으로 포인트 지급 호출: orderId=7
+2026-03-19T14:41:09.564+09:00  INFO 60123 --- [    Test worker] c.e.a.point.service.PointService         : [Point] 인위적 지연 500ms 적용 중...
+2026-03-19T14:41:10.072+09:00  INFO 60123 --- [    Test worker] c.e.a.point.service.PointService         : [Point] 포인트 지급 완료: orderId=7, amount=3000
+┌─────────────────────────────────────────────────┐
+│  [증명] 동기 방식: 포인트 지연 → 주문 응답 지연  │
+│  설정 지연      : 500ms                          │
+│  실제 응답 시간 : 513ms                        │
+│  결론: 포인트 서비스가 느리면 주문도 느려진다    │
+└─────────────────────────────────────────────────┘
+2026-03-19T14:41:10.089+09:00  INFO 60123 --- [    Test worker] c.e.a.order.service.OrderService         : [Order] 주문 생성 완료: orderId=8, strategy=SyncPointRewardStrategy
+2026-03-19T14:41:10.089+09:00  INFO 60123 --- [    Test worker] c.e.a.i.sync.SyncPointRewardStrategy     : [Sync] 동기 방식으로 포인트 지급 호출: orderId=8
+2026-03-19T14:41:10.089+09:00 ERROR 60123 --- [    Test worker] c.e.a.point.service.PointService         : [Point] 인위적 장애 발생! orderId=8
+2026-03-19T14:41:10.101+09:00  INFO 60123 --- [    Test worker] c.e.a.order.service.OrderService         : [Order] 주문 생성 완료: orderId=9, strategy=SyncPointRewardStrategy
+2026-03-19T14:41:10.101+09:00  INFO 60123 --- [    Test worker] c.e.a.i.sync.SyncPointRewardStrategy     : [Sync] 동기 방식으로 포인트 지급 호출: orderId=9
+2026-03-19T14:41:10.103+09:00  INFO 60123 --- [    Test worker] c.e.a.point.service.PointService         : [Point] 포인트 지급 완료: orderId=9, amount=10000
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
